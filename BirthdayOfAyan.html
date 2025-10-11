@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Ayan!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fff5f5 0%, #f8f4ff 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ff6b6b;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .message {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #5d5d5d;
+    }
+
+    /* Cake */
+    .cake {
+      width: 120px;
+      margin: 20px auto;
+      position: relative;
+    }
+    .cake-base {
+      width: 120px;
+      height: 40px;
+      background: #f8c8dc;
+      border-radius: 10px 10px 0 0;
+    }
+    .candle {
+      width: 10px;
+      height: 25px;
+      background: #ffd166;
+      margin: 0 auto;
+      position: relative;
+      top: -20px;
+      border-radius: 3px;
+    }
+    .flame {
+      width: 12px;
+      height: 18px;
+      background: #ff9f43;
+      border-radius: 50% 50% 40% 40%;
+      margin: 0 auto;
+      position: relative;
+      top: -35px;
+      animation: flicker 1s infinite alternate;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Football */
+    #football {
+      width: 60px;
+      height: 60px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg') no-repeat center/cover;
+      border-radius: 50%;
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounceBall 3s infinite ease-in-out;
+      cursor: grab;
+    }
+    @keyframes bounceBall {
+      0%, 100% { top: 50px; }
+      50% { top: 300px; }
+    }
+
+    /* Gifts */
+    .gifts {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .gift {
+      width: 60px;
+      height: 60px;
+      font-size: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ff9a9e;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gift:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Happy Birthday Ayan! 🎂</h1>
+    <p class="message">Wishing you laughter, football fun, and lots of cake! 🎁⚽</p>
+
+    <!-- Cake -->
+    <div class="cake">
+      <div class="cake-base"></div>
+      <div class="candle"></div>
+      <div class="flame"></div>
+    </div>
+
+    <!-- Football -->
+    <div id="football"></div>
+
+    <!-- Buttons -->
+    <button class="btn" id="wishButton">Make a Wish ✨</button>
+    <button class="btn" id="celebrateButton">Celebrate 🎉</button>
+
+    <!-- Gifts -->
+    <div class="gifts">
+      <div class="gift">🎁</div>
+      <div class="gift">🎮</div>
+      <div class="gift">⚽</div>
+    </div>
+  </div>
+
+  <script>
+    // Floating confetti when celebrating
+    document.getElementById('celebrateButton').addEventListener('click', () => {
+      for (let i = 0; i < 30; i++) {
+        let confetti = document.createElement('div');
+        confetti.textContent = ['🎉','✨','💖','🌸'][Math.floor(Math.random()*4)];
+        confetti.style.position = 'fixed';
+        confetti.style.left = Math.random()*100 + 'vw';
+        confetti.style.top = '-20px';
+        confetti.style.fontSize = (Math.random()*20+15)+'px';
+        confetti.style.animation = `fall ${Math.random()*3+2}s linear`;
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),4000);
+      }
+    });
+
+    // Football drag (mobile + desktop)
+    const football = document.getElementById('football');
+    let isDragging = false;
+
+    football.addEventListener('mousedown', startDrag);
+    football.addEventListener('touchstart', startDrag);
+
+    document.addEventListener('mousemove', drag);
+    document.addEventListener('touchmove', drag);
+
+    document.addEventListener('mouseup', endDrag);
+    document.addEventListener('touchend', endDrag);
+
+    function startDrag(e) {
+      isDragging = true;
+      football.style.animation = 'none'; // stop bouncing while dragging
+    }
+    function drag(e) {
+      if (!isDragging) return;
+      let x = e.touches ? e.touches[0].clientX : e.clientX;
+      let y = e.touches ? e.touches[0].clientY : e.clientY;
+      football.style.left = x - 30 + 'px';
+      football.style.top = y - 30 + 'px';
+    }
+    function endDrag() {
+      isDragging = false;
+      football.style.animation = 'bounceBall 3s infinite ease-in-out'; // resume bouncing
+    }
+
+    // Gifts interaction
+    document.querySelectorAll('.gift').forEach(gift=>{
+      gift.addEventListener('click',()=>{
+        alert("🎉 Surprise! A special gift just for you, Ayan!");
+      });
+    });
+  </script>
+</body>
+</html>
